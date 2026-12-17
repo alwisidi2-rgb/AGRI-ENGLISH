@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGRI ENGLISH — Belajar Bahasa Inggris Agribisnis Tanaman Pangan</title>
+  <!-- Load Tailwind CSS for responsive layout and modern styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for clean readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind custom theme colors for an agricultural learning experience
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            agri: {
+              50: '#f2fbf5',
+              100: '#e1f6e8',
+              200: '#c4ecd2',
+              300: '#96ddb1',
+              400: '#60c588',
+              500: '#38aa68',
+              600: '#288b52',
+              700: '#226f43',
+              800: '#1f5838',
+              900: '#1b4930',
+            },
+            earth: {
+              50: '#faf7f2',
+              100: '#f2ece1',
+              200: '#e4d5c0',
+              600: '#8b633b',
+              700: '#724f30',
+              800: '#5e4229',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle smooth transitions for interactive states */
+    .smooth-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .smooth-card:hover {
+      transform: translateY(-2px);
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(56, 170, 104, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(56, 170, 104, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 170, 104, 0); }
+    }
+    .speaking-active {
+      animation: pulse-ring 1.3s infinite;
+    }
+  </style>
+</head>
+<body class="bg-agri-50/70 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-agri-200 selection:text-agri-900">
+
+  <!-- Top Navigation & Brand Header -->
+  <header class="bg-white border-b border-agri-200/80 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <button
+        type="button"
+        id="brandHomeBtn"
+        class="flex items-center gap-3 text-left focus:outline-none group"
+        aria-label="Kembali ke Beranda AGRI ENGLISH"
+      >
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-agri-600 to-agri-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <!-- Inline SVG leaf & grain icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0C12 7.5 7.5 4 3 4c0 4.5 3.5 9 9 9zm0 0c0-5.5 4.5-9 9-9 0 4.5-3.5 9-9 9z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-agri-900">AGRI ENGLISH</span>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-earth-100 text-earth-700 border border-earth-200">
+              Pemula
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">Agribisnis Tanaman Pangan • Program 7 Hari</p>
+        </div>
+      </button>
+
+      <!-- Overall Progress Pill in Header -->
+      <div class="flex items-center gap-3 bg-agri-50 border border-agri-200 px-3.5 py-2 rounded-2xl">
+        <div class="text-right">
+          <div class="text-[11px] font-medium text-slate-500">Progres Total</div>
+          <div id="headerProgressText" class="text-sm font-bold text-agri-800">0% (0/7 Hari)</div>
+        </div>
+        <div class="w-20 sm:w-24 h-2.5 bg-agri-200/80 rounded-full overflow-hidden">
+          <div id="headerProgressBar" class="h-full bg-agri-600 rounded-full transition-all duration-500" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Status / Feedback Banner for TTS & Actions -->
+    <div id="statusBanner" class="hidden mb-5 px-4 py-3 rounded-2xl text-sm font-medium border flex items-center justify-between gap-3" role="status">
+      <span id="statusBannerText"></span>
+      <button type="button" id="dismissBannerBtn" class="text-xs opacity-70 hover:opacity-100 font-semibold px-2 py-1 rounded-lg">
+        Tutup
+      </button>
+    </div>
+
+    <!-- ==================== VIEW 1: BERANDA / PROGRAM 7 HARI ==================== -->
+    <section id="viewHome" class="space-y-6">
+      <!-- Hero & Progress Overview Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-agri-200/80 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-agri-700 bg-agri-100 px-3 py-1 rounded-full">
+              Program Belajar Dasar • 35 Kosakata
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+              Kuasai Kosakata Bahasa Inggris Tanaman Pangan dalam 7 Hari
+            </h1>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Dirancang khusus untuk siswa tingkat pemula pada bidang <strong class="text-slate-800">Agribisnis Tanaman Pangan</strong>.
+              Setiap hari berisi 5 kosakata pilihan lengkap dengan arti bahasa Indonesia, contoh kalimat, audio pengucapan asli, dan kuis harian.
+            </p>
+          </div>
+
+          <!-- Overall Progress Card -->
+          <div class="bg-agri-50 border border-agri-200 rounded-2xl p-4 sm:p-5 lg:w-72 shrink-0">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-semibold text-agri-800 uppercase tracking-wide">Progres Keseluruhan</span>
+              <span id="homeProgressPct" class="text-lg font-extrabold text-agri-700">0%</span>
+            </div>
+            <div class="w-full h-3 bg-white rounded-full overflow-hidden border border-agri-200/70 mb-2.5">
+              <div id="homeProgressBar" class="h-full bg-gradient-to-r from-agri-500 to-agri-700 rounded-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <p id="homeProgressDetail" class="text-xs text-slate-600 mb-3">
+              0 dari 7 hari telah diselesaikan (Kuis lulus minimal skor 3/5).
+            </p>
+            <button
+              type="button"
+              id="resetProgressBtn"
+              class="w-full text-xs font-semibold text-rose-700 bg-white hover:bg-rose-50 border border-rose-200 py-2 px-3 rounded-xl transition-colors"
+            >
+              Reset Progres Belajar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 Days Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Jadwal Belajar 7 Hari</h2>
+          <span class="text-xs text-slate-500">Klik hari untuk mulai belajar</span>
+        </div>
+        <div id="daysGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: BELAJAR KOSAKATA HARIAN ==================== -->
+    <section id="viewStudy" class="hidden space-y-6">
+      <!-- Top Breadcrumb & Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          id="backToHomeFromStudy"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-2xl shadow-2xs transition-colors"
+        >
+          <span>←</span>
+          <span>Daftar 7 Hari</span>
+        </button>
+
+        <button
+          type="button"
+          id="startDayQuizBtn"
+          class="inline-flex items-center gap-2 text-sm font-bold text-white bg-agri-600 hover:bg-agri-700 px-5 py-2.5 rounded-2xl shadow-sm transition-colors"
+        >
+          <span>Mulai Kuis Hari Ini</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- Day Topic Header -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-agri-200/80 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="studyDayBadge" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-agri-100 text-agri-800 mb-2">
+              Hari 1
+            </span>
+            <h2 id="studyDayTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900">Tanah &amp; Lahan</h2>
+            <p id="studyDayDesc" class="text-sm text-slate-600 mt-1">Mengenal istilah dasar pengolahan tanah dan lahan pertanian.</p>
+          </div>
+          <div id="studyDayStatusPill" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+            Belum Selesai
+          </div>
+        </div>
+
+        <!-- 5 Vocabulary Quick Selector Tabs -->
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="text-xs font-semibold text-slate-500 mb-2.5">Pilih Kosakata (5 Kata Hari Ini):</div>
+          <div id="vocabTabs" class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Vocabulary Flashcard -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-agri-200/90 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4">
+          <span id="vocabCounterLabel">Kosakata 1 dari 5</span>
+          <span class="text-agri-700 bg-agri-50 border border-agri-200 px-2.5 py-1 rounded-full">English • Bahasa Indonesia</span>
+        </div>
+
+        <div class="text-center py-4 sm:py-6 space-y-3">
+          <div id="vocabEnglishWord" class="text-4xl sm:text-5xl font-extrabold text-agri-800 tracking-tight">
+            Soil
+          </div>
+          <div id="vocabPhoneticHint" class="text-xs font-medium text-slate-400">
+            Pengucapan Bahasa Inggris (Web Speech API)
+          </div>
+          <div class="pt-2">
+            <span class="text-xs uppercase tracking-wider font-semibold text-slate-400 block mb-1">Arti Bahasa Indonesia</span>
+            <div id="vocabIndonesianMeaning" class="text-xl sm:text-2xl font-bold text-slate-800">
+              Tanah
+            </div>
+          </div>
+        </div>
+
+        <!-- Audio Pronunciation Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 my-4">
+          <button
+            type="button"
+            id="speakWordBtn"
+            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-agri-600 hover:bg-agri-700 text-white font-bold text-sm shadow-sm transition-all"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <span>Dengarkan Kata</span>
+          </button>
+
+          <button
+            type="button"
+            id="speakExampleBtn"
+            class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-earth-100 hover:bg-earth-200 text-earth-800 border border-earth-200 font-bold text-sm transition-all"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+            </svg>
+            <span>Dengarkan Contoh Kalimat</span>
+          </button>
+        </div>
+
+        <!-- Example Sentence Box -->
+        <div class="mt-6 bg-agri-50/80 border border-agri-200/80 rounded-2xl p-4 sm:p-5 space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-agri-700">Contoh Kalimat Agribisnis</div>
+          <p id="vocabExampleEn" class="text-base sm:text-lg font-semibold text-slate-900">
+            Fertile soil helps crops grow.
+          </p>
+          <p id="vocabExampleId" class="text-sm text-slate-600">
+            Tanah yang subur membantu tanaman tumbuh.
+          </p>
+        </div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            id="prevVocabBtn"
+            class="px-4 py-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            ← Sebelumnya
+          </button>
+          <button
+            type="button"
+            id="nextVocabBtn"
+            class="px-4 py-2.5 rounded-2xl border border-agri-300 bg-agri-50 hover:bg-agri-100 text-sm font-bold text-agri-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+          >
+            Berikutnya →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: KUIS HARIAN (5 SOAL) ==================== -->
+    <section id="viewQuiz" class="hidden space-y-6">
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          id="backToStudyFromQuiz"
+          class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-2xl transition-colors"
+        >
+          <span>← Kembali ke Materi</span>
+        </button>
+
+        <div class="flex items-center gap-2 bg-white border border-agri-200 px-4 py-2 rounded-2xl shadow-2xs">
+          <span class="text-xs font-semibold text-slate-500">Skor Kuis:</span>
+          <span id="liveQuizScore" class="text-base font-extrabold text-agri-700">0 / 5</span>
+        </div>
+      </div>
+
+      <!-- Quiz Question Card -->
+      <div id="quizQuestionContainer" class="bg-white rounded-3xl p-6 sm:p-8 border border-agri-200/90 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span id="quizDayLabel" class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-agri-100 text-agri-800">
+            Kuis Hari 1
+          </span>
+          <span id="quizProgressLabel" class="text-sm font-bold text-slate-600">
+            Soal 1 dari 5
+          </span>
+        </div>
+
+        <!-- Question Progress Bar -->
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizStepBar" class="h-full bg-agri-600 rounded-full transition-all duration-300" style="width: 20%;"></div>
+        </div>
+
+        <div class="space-y-2">
+          <div id="quizPromptType" class="text-xs font-semibold uppercase tracking-wider text-earth-700">
+            Terjemahan ke Bahasa Inggris
+          </div>
+          <h2 id="quizQuestionText" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+            Apa bahasa Inggris dari "Tanah"?
+          </h2>
+        </div>
+
+        <!-- 4 Multiple Choice Options -->
+        <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Instant Answer Feedback -->
+        <div id="quizFeedbackBox" class="hidden p-4 rounded-2xl border text-sm">
+          <div id="quizFeedbackTitle" class="font-bold mb-0.5"></div>
+          <div id="quizFeedbackDesc" class="text-slate-700"></div>
+        </div>
+
+        <div class="flex justify-end pt-2">
+          <button
+            type="button"
+            id="nextQuestionBtn"
+            class="hidden px-6 py-3 rounded-2xl bg-agri-600 hover:bg-agri-700 text-white font-bold text-sm shadow-sm transition-colors"
+          >
+            Lanjut ke Soal Berikutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Summary Card -->
+      <div id="quizResultContainer" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-agri-200/90 shadow-sm text-center space-y-5">
+        <div id="resultBadge" class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-agri-100 text-agri-700 text-2xl font-extrabold mx-auto">
+          ★
+        </div>
+        <div class="space-y-1.5">
+          <h2 id="resultHeading" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Kuis Selesai!</h2>
+          <p id="resultSubtext" class="text-sm sm:text-base text-slate-600 max-w-md mx-auto">
+            Kamu telah menyelesaikan latihan harian.
+          </p>
+        </div>
+
+        <div class="bg-agri-50 border border-agri-200 rounded-2xl p-5 max-w-sm mx-auto">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Skor Akhir Kamu</div>
+          <div id="finalScoreDisplay" class="text-4xl font-extrabold text-agri-700 mt-1">0 / 5</div>
+          <div id="finalStatusNote" class="text-xs font-semibold text-agri-800 mt-2"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            id="retryQuizBtn"
+            class="px-5 py-3 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-bold text-slate-700 transition-colors"
+          >
+            Ulangi Kuis
+          </button>
+          <button
+            type="button"
+            id="finishToHomeBtn"
+            class="px-6 py-3 rounded-2xl bg-agri-600 hover:bg-agri-700 text-white text-sm font-bold shadow-sm transition-colors"
+          >
+            Kembali ke Menu 7 Hari
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-agri-200/70 py-4 px-4 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span><strong>AGRI ENGLISH</strong> — Media Pembelajaran Bahasa Inggris Dasar Agribisnis Tanaman Pangan</span>
+      <span>Progres tersimpan otomatis di browser (localStorage)</span>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // Complete 7-Day Curriculum (35 Beginner Food Crop Agribusiness Vocabulary Items)
+    const CURRICULUM_DAYS = [
+      {
+        day: 1,
+        title: "Tanah & Lahan",
+        topicEn: "Soil & Land",
+        description: "Mengenal istilah dasar tanah, lahan sawah, dan pengolahan awal.",
+        vocab: [
+          {
+            en: "Soil",
+            id: "Tanah",
+            exampleEn: "Fertile soil helps crops grow.",
+            exampleId: "Tanah yang subur membantu tanaman tumbuh."
+          },
+          {
+            en: "Field",
+            id: "Lahan / Sawah",
+            exampleEn: "The farmer works in the field.",
+            exampleId: "Petani bekerja di lahan atau sawah."
+          },
+          {
+            en: "Dig",
+            id: "Menggali",
+            exampleEn: "We dig the soil before planting.",
+            exampleId: "Kami menggali tanah sebelum menanam."
+          },
+          {
+            en: "Weeds",
+            id: "Gulma",
+            exampleEn: "Remove weeds around the plants.",
+            exampleId: "Bersihkan gulma di sekitar tanaman."
+          },
+          {
+            en: "Mud",
+            id: "Lumpur",
+            exampleEn: "The rice field has soft mud.",
+            exampleId: "Sawah itu memiliki lumpur yang lembut."
+          }
+        ]
+      },
+      {
+        day: 2,
+        title: "Benih & Penanaman",
+        topicEn: "Seeds & Planting",
+        description: "Kosakata tentang pemilihan benih, penyemaian, dan barisan tanam.",
+        vocab: [
+          {
+            en: "Seed",
+            id: "Benih / Biji",
+            exampleEn: "Select good seeds for planting.",
+            exampleId: "Pilih benih yang bagus untuk ditanam."
+          },
+          {
+            en: "Plant",
+            id: "Menanam / Tanaman",
+            exampleEn: "They plant corn in the morning.",
+            exampleId: "Mereka menanam jagung pada pagi hari."
+          },
+          {
+            en: "Sow",
+            id: "Menyemai / Menabur benih",
+            exampleEn: "Farmers sow seeds in straight lines.",
+            exampleId: "Petani menabur benih dalam garis lurus."
+          },
+          {
+            en: "Row",
+            id: "Barisan tanam",
+            exampleEn: "Plant the seedlings in each row.",
+            exampleId: "Tanam bibit pada setiap barisan."
+          },
+          {
+            en: "Sprout",
+            id: "Tunas / Berkecambah",
+            exampleEn: "The beans sprout after five days.",
+            exampleId: "Kacang-kacangan bertunas setelah lima hari."
+          }
+        ]
+      },
+      {
+        day: 3,
+        title: "Tanaman Pangan Utama",
+        topicEn: "Food Crops",
+        description: "Mengenal komoditas tanaman pangan utama dalam bahasa Inggris.",
+        vocab: [
+          {
+            en: "Rice",
+            id: "Padi / Beras",
+            exampleEn: "Rice is a staple food crop.",
+            exampleId: "Padi adalah tanaman pangan pokok."
+          },
+          {
+            en: "Corn",
+            id: "Jagung",
+            exampleEn: "Corn grows tall in sunny weather.",
+            exampleId: "Jagung tumbuh tinggi saat cuaca cerah."
+          },
+          {
+            en: "Soybean",
+            id: "Kedelai",
+            exampleEn: "Soybean is rich in protein.",
+            exampleId: "Kedelai kaya akan protein."
+          },
+          {
+            en: "Cassava",
+            id: "Singkong / Ubi kayu",
+            exampleEn: "Cassava has big roots under the ground.",
+            exampleId: "Singkong memiliki akar besar di bawah tanah."
+          },
+          {
+            en: "Crop",
+            id: "Tanaman budidaya / Hasil panen",
+            exampleEn: "This crop needs regular care.",
+            exampleId: "Tanaman budidaya ini butuh perawatan rutin."
+          }
+        ]
+      },
+      {
+        day: 4,
+        title: "Air & Pemupukan",
+        topicEn: "Water & Fertilizer",
+        description: "Istilah pengairan, drainase, dan pemberian nutrisi tanaman.",
+        vocab: [
+          {
+            en: "Water",
+            id: "Air / Menyiram",
+            exampleEn: "Water the young plants every day.",
+            exampleId: "Sirami tanaman muda setiap hari."
+          },
+          {
+            en: "Fertilizer",
+            id: "Pupuk",
+            exampleEn: "Fertilizer adds nutrients to the soil.",
+            exampleId: "Pupuk menambah nutrisi pada tanah."
+          },
+          {
+            en: "Compost",
+            id: "Kompos",
+            exampleEn: "Compost is natural organic fertilizer.",
+            exampleId: "Kompos adalah pupuk organik alami."
+          },
+          {
+            en: "Drainage",
+            id: "Saluran air / Drainase",
+            exampleEn: "Good drainage prevents waterlogging.",
+            exampleId: "Drainase yang baik mencegah genangan air."
+          },
+          {
+            en: "Dry",
+            id: "Kering",
+            exampleEn: "Dry soil needs more water.",
+            exampleId: "Tanah yang kering membutuhkan lebih banyak air."
+          }
+        ]
+      },
+      {
+        day: 5,
+        title: "Perawatan & Hama",
+        topicEn: "Care & Pests",
+        description: "Bagian tanaman, kondisi kesehatan, serta pengendalian hama.",
+        vocab: [
+          {
+            en: "Pest",
+            id: "Hama",
+            exampleEn: "Insects can be a pest to crops.",
+            exampleId: "Serangga bisa menjadi hama bagi tanaman."
+          },
+          {
+            en: "Leaf",
+            id: "Daun",
+            exampleEn: "Check the leaf for pest damage.",
+            exampleId: "Periksa daun untuk melihat kerusakan akibat hama."
+          },
+          {
+            en: "Root",
+            id: "Akar",
+            exampleEn: "Strong roots hold the plant firm.",
+            exampleId: "Akar yang kuat menopang tanaman dengan kokoh."
+          },
+          {
+            en: "Spray",
+            id: "Menyemprot",
+            exampleEn: "Spray organic solution in the morning.",
+            exampleId: "Semprotkan larutan organik pada pagi hari."
+          },
+          {
+            en: "Healthy",
+            id: "Sehat",
+            exampleEn: "Healthy plants give better harvest.",
+            exampleId: "Tanaman yang sehat memberi hasil panen lebih baik."
+          }
+        ]
+      },
+      {
+        day: 6,
+        title: "Panen",
+        topicEn: "Harvest",
+        description: "Kosakata saat tanaman siap dipanen dan dikumpulkan.",
+        vocab: [
+          {
+            en: "Harvest",
+            id: "Panen / Memanen",
+            exampleEn: "Harvest time is a busy day.",
+            exampleId: "Masa panen adalah hari yang sibuk."
+          },
+          {
+            en: "Ripe",
+            id: "Matang / Siap panen",
+            exampleEn: "The corn is ripe for harvest.",
+            exampleId: "Jagung sudah matang dan siap dipanen."
+          },
+          {
+            en: "Sickle",
+            id: "Sabit",
+            exampleEn: "Use a sickle carefully to cut rice.",
+            exampleId: "Gunakan sabit dengan hati-hati untuk memotong padi."
+          },
+          {
+            en: "Sack",
+            id: "Karung",
+            exampleEn: "Put the harvested grain in a sack.",
+            exampleId: "Masukkan hasil panen ke dalam karung."
+          },
+          {
+            en: "Yield",
+            id: "Hasil panen",
+            exampleEn: "Good care increases the crop yield.",
+            exampleId: "Perawatan yang baik meningkatkan hasil panen."
+          }
+        ]
+      },
+      {
+        day: 7,
+        title: "Pascapanen",
+        topicEn: "Post-Harvest",
+        description: "Penanganan hasil panen, pengeringan, penyimpanan, dan pemasaran.",
+        vocab: [
+          {
+            en: "Grain",
+            id: "Gabah / Biji-bijian",
+            exampleEn: "Dry the grain under the sun.",
+            exampleId: "Keringkan gabah di bawah sinar matahari."
+          },
+          {
+            en: "Dryer",
+            id: "Alat pengering",
+            exampleEn: "A dryer speeds up grain drying.",
+            exampleId: "Alat pengering mempercepat pengeringan biji-bijian."
+          },
+          {
+            en: "Storage",
+            id: "Penyimpanan / Gudang",
+            exampleEn: "Keep sacks in a dry storage room.",
+            exampleId: "Simpan karung di ruang penyimpanan yang kering."
+          },
+          {
+            en: "Clean",
+            id: "Bersih / Membersihkan",
+            exampleEn: "Clean the seeds before storing them.",
+            exampleId: "Bersihkan benih sebelum menyimpannya."
+          },
+          {
+            en: "Sell",
+            id: "Menjual",
+            exampleEn: "Farmers sell crops at the market.",
+            exampleId: "Petani menjual hasil panen di pasar."
+          }
+        ]
+      }
+    ];
+
+    // LocalStorage key for persisting progress & best quiz scores
+    const STORAGE_KEY = "agri_english_progress_v1";
+    const PASSING_SCORE = 3; // Minimum score out of 5 to mark a day completed
+
+    // Application state
+    const state = {
+      activeView: "home", // "home" | "study" | "quiz"
+      currentDay: 1,
+      currentVocabIndex: 0,
+      completedDays: [], // array of day numbers (1..7)
+      dayBestScores: {}, // { [dayNumber]: bestScore }
+      quiz: {
+        questions: [],
+        currentIndex: 0,
+        score: 0,
+        answered: false
+      }
+    };
+
+    // DOM Element References
+    const dom = {
+      views: {
+        home: document.getElementById("viewHome"),
+        study: document.getElementById("viewStudy"),
+        quiz: document.getElementById("viewQuiz")
+      },
+      headerProgressText: document.getElementById("headerProgressText"),
+      headerProgressBar: document.getElementById("headerProgressBar"),
+      homeProgressPct: document.getElementById("homeProgressPct"),
+      homeProgressBar: document.getElementById("homeProgressBar"),
+      homeProgressDetail: document.getElementById("homeProgressDetail"),
+      daysGrid: document.getElementById("daysGrid"),
+      resetProgressBtn: document.getElementById("resetProgressBtn"),
+      statusBanner: document.getElementById("statusBanner"),
+      statusBannerText: document.getElementById("statusBannerText"),
+      dismissBannerBtn: document.getElementById("dismissBannerBtn"),
+      brandHomeBtn: document.getElementById("brandHomeBtn"),
+
+      // Study view elements
+      backToHomeFromStudy: document.getElementById("backToHomeFromStudy"),
+      startDayQuizBtn: document.getElementById("startDayQuizBtn"),
+      studyDayBadge: document.getElementById("studyDayBadge"),
+      studyDayTitle: document.getElementById("studyDayTitle"),
+      studyDayDesc: document.getElementById("studyDayDesc"),
+      studyDayStatusPill: document.getElementById("studyDayStatusPill"),
+      vocabTabs: document.getElementById("vocabTabs"),
+      vocabCounterLabel: document.getElementById("vocabCounterLabel"),
+      vocabEnglishWord: document.getElementById("vocabEnglishWord"),
+      vocabIndonesianMeaning: document.getElementById("vocabIndonesianMeaning"),
+      vocabExampleEn: document.getElementById("vocabExampleEn"),
+      vocabExampleId: document.getElementById("vocabExampleId"),
+      speakWordBtn: document.getElementById("speakWordBtn"),
+      speakExampleBtn: document.getElementById("speakExampleBtn"),
+      prevVocabBtn: document.getElementById("prevVocabBtn"),
+      nextVocabBtn: document.getElementById("nextVocabBtn"),
+
+      // Quiz view elements
+      backToStudyFromQuiz: document.getElementById("backToStudyFromQuiz"),
+      liveQuizScore: document.getElementById("liveQuizScore"),
+      quizQuestionContainer: document.getElementById("quizQuestionContainer"),
+      quizResultContainer: document.getElementById("quizResultContainer"),
+      quizDayLabel: document.getElementById("quizDayLabel"),
+      quizProgressLabel: document.getElementById("quizProgressLabel"),
+      quizStepBar: document.getElementById("quizStepBar"),
+      quizPromptType: document.getElementById("quizPromptType"),
+      quizQuestionText: document.getElementById("quizQuestionText"),
+      quizOptionsGrid: document.getElementById("quizOptionsGrid"),
+      quizFeedbackBox: document.getElementById("quizFeedbackBox"),
+      quizFeedbackTitle: document.getElementById("quizFeedbackTitle"),
+      quizFeedbackDesc: document.getElementById("quizFeedbackDesc"),
+      nextQuestionBtn: document.getElementById("nextQuestionBtn"),
+      resultBadge: document.getElementById("resultBadge"),
+      resultHeading: document.getElementById("resultHeading"),
+      resultSubtext: document.getElementById("resultSubtext"),
+      finalScoreDisplay: document.getElementById("finalScoreDisplay"),
+      finalStatusNote: document.getElementById("finalStatusNote"),
+      retryQuizBtn: document.getElementById("retryQuizBtn"),
+      finishToHomeBtn: document.getElementById("finishToHomeBtn")
+    };
+
+    /**
+     * Display a friendly notification banner without using alert()
+     */
+    function showBanner(message, tone = "info") {
+      dom.statusBanner.classList.remove(
+        "hidden",
+        "bg-amber-50", "border-amber-200", "text-amber-900",
+        "bg-agri-50", "border-agri-200", "text-agri-900",
+        "bg-rose-50", "border-rose-200", "text-rose-900"
+      );
+      if (tone === "warn") {
+        dom.statusBanner.classList.add("bg-amber-50", "border-amber-200", "text-amber-900");
+      } else if (tone === "danger") {
+        dom.statusBanner.classList.add("bg-rose-50", "border-rose-200", "text-rose-900");
+      } else {
+        dom.statusBanner.classList.add("bg-agri-50", "border-agri-200", "text-agri-900");
+      }
+      dom.statusBannerText.textContent = message;
+    }
+
+    function hideBanner() {
+      dom.statusBanner.classList.add("hidden");
+    }
+
+    /**
+     * Load saved progress safely from localStorage
+     */
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.completedDays)) {
+          state.completedDays = parsed.completedDays.filter(
+            (d) => Number.isInteger(d) && d >= 1 && d <= 7
+          );
+        }
+        if (parsed.dayBestScores && typeof parsed.dayBestScores === "object") {
+          state.dayBestScores = parsed.dayBestScores;
+        }
+      } catch (err) {
+        console.warn("Gagal membaca localStorage:", err);
+      }
+    }
+
+    /**
+     * Persist progress safely to localStorage
+     */
+    function saveProgress() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            completedDays: state.completedDays,
+            dayBestScores: state.dayBestScores
+          })
+        );
+      } catch (err) {
+        console.warn("Gagal menyimpan ke localStorage:", err);
+        showBanner("Progres tidak dapat disimpan ke penyimpanan browser.", "warn");
+      }
+    }
+
+    /**
+     * Reset all stored progress
+     */
+    function resetProgress() {
+      state.completedDays = [];
+      state.dayBestScores = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        console.warn("Gagal menghapus localStorage:", err);
+      }
+      updateProgressUI();
+      renderDaysGrid();
+      showBanner("Progres belajar telah direset ke 0%.", "info");
+    }
+
+    /**
+     * Calculate overall completion percentage and update progress indicators
+     */
+    function updateProgressUI() {
+      const totalDays = CURRICULUM_DAYS.length;
+      const doneCount = state.completedDays.length;
+      const pct = Math.round((doneCount / totalDays) * 100);
+
+      dom.headerProgressText.textContent = `${pct}% (${doneCount}/${totalDays} Hari)`;
+      dom.headerProgressBar.style.width = `${pct}%`;
+
+      dom.homeProgressPct.textContent = `${pct}%`;
+      dom.homeProgressBar.style.width = `${pct}%`;
+      dom.homeProgressDetail.textContent =
+        `${doneCount} dari ${totalDays} hari selesai (lulus kuis minimal ${PASSING_SCORE}/5).`;
+    }
+
+    /**
+     * Switch between Home, Study, and Quiz views
+     */
+    function switchView(viewName) {
+      state.activeView = viewName;
+      Object.entries(dom.views).forEach(([key, el]) => {
+        el.classList.toggle("hidden", key !== viewName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Render the 7-day learning cards on the home screen
+     */
+    function renderDaysGrid() {
+      dom.daysGrid.innerHTML = "";
+
+      CURRICULUM_DAYS.forEach((dayObj) => {
+        const isCompleted = state.completedDays.includes(dayObj.day);
+        const bestScore = state.dayBestScores[dayObj.day];
+
+        const card = document.createElement("article");
+        card.className =
+          "smooth-card bg-white rounded-3xl p-5 border flex flex-col justify-between gap-4 shadow-2xs " +
+          (isCompleted ? "border-agri-300 ring-1 ring-agri-200/60" : "border-slate-200/90 hover:border-agri-300");
+
+        const topRow = document.createElement("div");
+        topRow.className = "space-y-2";
+
+        const badgeRow = document.createElement("div");
+        badgeRow.className = "flex items-center justify-between gap-2";
+
+        const dayPill = document.createElement("span");
+        dayPill.className = "text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-agri-100 text-agri-800";
+        dayPill.textContent = `Hari ${dayObj.day}`;
+
+        const statusPill = document.createElement("span");
+        if (isCompleted) {
+          statusPill.className = "text-xs font-bold px-2.5 py-1 rounded-full bg-agri-600 text-white";
+          statusPill.textContent = "✓ Selesai";
+        } else {
+          statusPill.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600";
+          statusPill.textContent = "Belum Selesai";
+        }
+
+        badgeRow.append(dayPill, statusPill);
+
+        const titleEl = document.createElement("h3");
+        titleEl.className = "text-lg font-extrabold text-slate-900";
+        titleEl.textContent = dayObj.title;
+
+        const subTopicEl = document.createElement("div");
+        subTopicEl.className = "text-xs font-semibold text-earth-700";
+        subTopicEl.textContent = dayObj.topicEn;
+
+        const descEl = document.createElement("p");
+        descEl.className = "text-xs sm:text-sm text-slate-600 leading-relaxed";
+        descEl.textContent = dayObj.description;
+
+        // Preview of the 5 English words
+        const previewWords = document.createElement("div");
+        previewWords.className = "flex flex-wrap gap-1.5 pt-1";
+        dayObj.vocab.forEach((v) => {
+          const tag = document.createElement("span");
+          tag.className = "text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-slate-50 text-slate-700 border border-slate-200/80";
+          tag.textContent = v.en;
+          previewWords.appendChild(tag);
+        });
+
+        topRow.append(badgeRow, titleEl, subTopicEl, descEl, previewWords);
+
+        const bottomRow = document.createElement("div");
+        bottomRow.className = "pt-3 border-t border-slate-100 flex items-center justify-between gap-2";
+
+        const scoreText = document.createElement("span");
+        scoreText.className = "text-xs text-slate-500 font-medium";
+        scoreText.textContent =
+          typeof bestScore === "number" ? `Skor terbaik: ${bestScore}/5` : "5 Kosakata + Kuis";
+
+        const actionBtn = document.createElement("button");
+        actionBtn.type = "button";
+        actionBtn.className =
+          "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors " +
+          (isCompleted
+            ? "bg-agri-50 hover:bg-agri-100 text-agri-800 border border-agri-200"
+            : "bg-agri-600 hover:bg-agri-700 text-white");
+        actionBtn.textContent = isCompleted ? "Ulangi Belajar" : "Mulai Belajar";
+        actionBtn.addEventListener("click", () => openStudyDay(dayObj.day, 0));
+
+        bottomRow.append(scoreText, actionBtn);
+        card.append(topRow, bottomRow);
+        dom.daysGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Open study screen for a specific day and vocabulary index
+     */
+    function openStudyDay(dayNumber, vocabIndex = 0) {
+      state.currentDay = dayNumber;
+      state.currentVocabIndex = vocabIndex;
+      renderStudyView();
+      switchView("study");
+    }
+
+    /**
+     * Render vocabulary tabs and active flashcard
+     */
+    function renderStudyView() {
+      const dayObj = CURRICULUM_DAYS[state.currentDay - 1];
+      const vocabItem = dayObj.vocab[state.currentVocabIndex];
+      const isCompleted = state.completedDays.includes(dayObj.day);
+
+      dom.studyDayBadge.textContent = `Hari ${dayObj.day} • ${dayObj.topicEn}`;
+      dom.studyDayTitle.textContent = dayObj.title;
+      dom.studyDayDesc.textContent = dayObj.description;
+
+      if (isCompleted) {
+        dom.studyDayStatusPill.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-agri-100 text-agri-800 border border-agri-200";
+        dom.studyDayStatusPill.textContent = "✓ Hari Selesai";
+      } else {
+        dom.studyDayStatusPill.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600";
+        dom.studyDayStatusPill.textContent = "Belum Selesai";
+      }
+
+      // Render 5 vocabulary selector buttons
+      dom.vocabTabs.innerHTML = "";
+      dayObj.vocab.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = idx === state.currentVocabIndex;
+        btn.className =
+          "px-3 py-2 rounded-xl text-xs font-bold text-left truncate transition-all border " +
+          (active
+            ? "bg-agri-600 text-white border-agri-600 shadow-2xs"
+            : "bg-slate-50 hover:bg-agri-50 text-slate-700 border-slate-200");
+        btn.textContent = `${idx + 1}. ${item.en}`;
+        btn.addEventListener("click", () => {
+          state.currentVocabIndex = idx;
+          renderStudyView();
+        });
+        dom.vocabTabs.appendChild(btn);
+      });
+
+      // Populate flashcard content
+      dom.vocabCounterLabel.textContent = `Kosakata ${state.currentVocabIndex + 1} dari ${dayObj.vocab.length}`;
+      dom.vocabEnglishWord.textContent = vocabItem.en;
+      dom.vocabIndonesianMeaning.textContent = vocabItem.id;
+      dom.vocabExampleEn.textContent = `"${vocabItem.exampleEn}"`;
+      dom.vocabExampleId.textContent = vocabItem.exampleId;
+
+      dom.prevVocabBtn.disabled = state.currentVocabIndex === 0;
+      dom.nextVocabBtn.disabled = state.currentVocabIndex === dayObj.vocab.length - 1;
+    }
+
+    /**
+     * Speak English text natively via Web Speech API (speechSynthesis)
+     */
+    function speakEnglish(text, triggerButton = null) {
+      if (!("speechSynthesis" in window)) {
+        showBanner(
+          "Browser Anda tidak mendukung fitur suara otomatis (Web Speech API). Coba gunakan Chrome atau Edge terbaru.",
+          "warn"
+        );
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.9; // Slightly slower pace for beginner learners
+        utterance.pitch = 1.0;
+
+        // Prefer an English voice if available on the device
+        const voices = window.speechSynthesis.getVoices();
+        const englishVoice =
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+        if (englishVoice) {
+          utterance.voice = englishVoice;
+        }
+
+        if (triggerButton) {
+          triggerButton.classList.add("speaking-active");
+        }
+
+        utterance.onend = () => {
+          if (triggerButton) triggerButton.classList.remove("speaking-active");
+        };
+        utterance.onerror = () => {
+          if (triggerButton) triggerButton.classList.remove("speaking-active");
+          showBanner("Gagal memutar audio pengucapan. Pastikan volume perangkat aktif.", "warn");
+        };
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        if (triggerButton) triggerButton.classList.remove("speaking-active");
+        console.error("TTS Error:", err);
+        showBanner("Terjadi kendala saat memutar suara pengucapan.", "warn");
+      }
+    }
+
+    // Ensure voice list loads cleanly on browsers that populate voices asynchronously
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    /**
+     * Shuffle an array using Fisher-Yates algorithm
+     */
+    function shuffleArray(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * Build 5 multiple-choice questions from the active day's 5 vocabulary words
+     */
+    function buildDayQuizQuestions(dayNumber) {
+      const dayObj = CURRICULUM_DAYS[dayNumber - 1];
+      // Collect distractors from the rest of the curriculum so options stay varied
+      const allOtherWords = CURRICULUM_DAYS
+        .filter((d) => d.day !== dayNumber)
+        .flatMap((d) => d.vocab);
+
+      return dayObj.vocab.map((target, idx) => {
+        const askEnglishFromId = idx % 2 === 0;
+        const distractors = shuffleArray(allOtherWords).slice(0, 3);
+
+        if (askEnglishFromId) {
+          const choices = shuffleArray([
+            { label: target.en, sub: target.id, isCorrect: true },
+            ...distractors.map((d) => ({ label: d.en, sub: d.id, isCorrect: false }))
+          ]);
+          return {
+            promptType: "Terjemahan ke Bahasa Inggris",
+            question: `Apa bahasa Inggris dari "${target.id}"?`,
+            speakTarget: target.en,
+            explanation: `"${target.id}" dalam bahasa Inggris adalah "${target.en}". Contoh: "${target.exampleEn}"`,
+            choices
+          };
+        } else {
+          const choices = shuffleArray([
+            { label: target.id, sub: target.en, isCorrect: true },
+            ...distractors.map((d) => ({ label: d.id, sub: d.en, isCorrect: false }))
+          ]);
+          return {
+            promptType: "Arti Kosakata Bahasa Inggris",
+            question: `Apa arti kata "${target.en}" dalam Agribisnis Tanaman Pangan?`,
+            speakTarget: target.en,
+            explanation: `"${target.en}" berarti "${target.id}". Contoh: "${target.exampleEn}"`,
+            choices
+          };
+        }
+      });
+    }
+
+    /**
+     * Start the 5-question daily quiz for the current day
+     */
+    function startQuizForCurrentDay() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.quiz = {
+        questions: buildDayQuizQuestions(state.currentDay),
+        currentIndex: 0,
+        score: 0,
+        answered: false
+      };
+      dom.quizResultContainer.classList.add("hidden");
+      dom.quizQuestionContainer.classList.remove("hidden");
+      renderQuizQuestion();
+      switchView("quiz");
+    }
+
+    /**
+     * Render the active quiz question and 4 option buttons
+     */
+    function renderQuizQuestion() {
+      const { questions, currentIndex, score } = state.quiz;
+      const q = questions[currentIndex];
+      state.quiz.answered = false;
+
+      dom.quizDayLabel.textContent = `Kuis Hari ${state.currentDay}`;
+      dom.quizProgressLabel.textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+      dom.liveQuizScore.textContent = `${score} / ${questions.length}`;
+      dom.quizStepBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+      dom.quizPromptType.textContent = q.promptType;
+      dom.quizQuestionText.textContent = q.question;
+
+      dom.quizFeedbackBox.classList.add("hidden");
+      dom.nextQuestionBtn.classList.add("hidden");
+      dom.nextQuestionBtn.textContent =
+        currentIndex === questions.length - 1 ? "Lihat Hasil Kuis →" : "Lanjut ke Soal Berikutnya →";
+
+      dom.quizOptionsGrid.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className =
+          "quiz-option-btn w-full text-left p-4 rounded-2xl border border-slate-200 bg-slate-50/70 hover:bg-agri-50 hover:border-agri-300 transition-all flex items-center gap-3.5";
+
+        const badge = document.createElement("span");
+        badge.className =
+          "w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0";
+        badge.textContent = letters[idx];
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "font-bold text-slate-800 text-sm sm:text-base";
+        labelSpan.textContent = choice.label;
+
+        btn.append(badge, labelSpan);
+        btn.addEventListener("click", () => handleSelectQuizAnswer(btn, choice, q));
+        dom.quizOptionsGrid.appendChild(btn);
+      });
+    }
+
+    /**
+     * Handle user selecting one of the 4 quiz options
+     */
+    function handleSelectQuizAnswer(clickedBtn, choice, questionObj) {
+      if (state.quiz.answered) return;
+      state.quiz.answered = true;
+
+      const allButtons = dom.quizOptionsGrid.querySelectorAll("button");
+      allButtons.forEach((b) => {
+        b.disabled = true;
+        b.classList.remove("hover:bg-agri-50", "hover:border-agri-300");
+      });
+
+      dom.quizFeedbackBox.classList.remove(
+        "hidden",
+        "bg-agri-50", "border-agri-300",
+        "bg-rose-50", "border-rose-300"
+      );
+
+      if (choice.isCorrect) {
+        state.quiz.score += 1;
+        dom.liveQuizScore.textContent = `${state.quiz.score} / ${state.quiz.questions.length}`;
+        clickedBtn.classList.remove("bg-slate-50/70", "border-slate-200");
+        clickedBtn.classList.add("bg-agri-100", "border-agri-500", "ring-2", "ring-agri-300");
+
+        dom.quizFeedbackBox.classList.add("bg-agri-50", "border-agri-300");
+        dom.quizFeedbackTitle.className = "font-bold text-agri-800 mb-0.5";
+        dom.quizFeedbackTitle.textContent = "✓ Jawaban Benar!";
+      } else {
+        clickedBtn.classList.remove("bg-slate-50/70", "border-slate-200");
+        clickedBtn.classList.add("bg-rose-100", "border-rose-400");
+
+        // Highlight the right answer so the student learns immediately
+        questionObj.choices.forEach((c, idx) => {
+          if (c.isCorrect && allButtons[idx]) {
+            allButtons[idx].classList.remove("bg-slate-50/70", "border-slate-200");
+            allButtons[idx].classList.add("bg-agri-100", "border-agri-500");
+          }
+        });
+
+        dom.quizFeedbackBox.classList.add("bg-rose-50", "border-rose-300");
+        dom.quizFeedbackTitle.className = "font-bold text-rose-800 mb-0.5";
+        dom.quizFeedbackTitle.textContent = "✕ Kurang Tepat";
+      }
+
+      dom.quizFeedbackDesc.textContent = questionObj.explanation;
+      dom.nextQuestionBtn.classList.remove("hidden");
+    }
+
+    /**
+     * Advance to next question or finish quiz and save progress
+     */
+    function handleNextQuestion() {
+      if (state.quiz.currentIndex < state.quiz.questions.length - 1) {
+        state.quiz.currentIndex += 1;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    /**
+     * Compute quiz result, update best score & completed days, and persist to localStorage
+     */
+    function finishQuiz() {
+      const dayNum = state.currentDay;
+      const finalScore = state.quiz.score;
+      const totalQ = state.quiz.questions.length;
+      const passed = finalScore >= PASSING_SCORE;
+
+      const prevBest = state.dayBestScores[dayNum] ?? 0;
+      if (finalScore > prevBest || !(dayNum in state.dayBestScores)) {
+        state.dayBestScores[dayNum] = finalScore;
+      }
+
+      if (passed && !state.completedDays.includes(dayNum)) {
+        state.completedDays.push(dayNum);
+        state.completedDays.sort((a, b) => a - b);
+      }
+
+      saveProgress();
+      updateProgressUI();
+      renderDaysGrid();
+
+      dom.quizQuestionContainer.classList.add("hidden");
+      dom.quizResultContainer.classList.remove("hidden");
+
+      dom.finalScoreDisplay.textContent = `${finalScore} / ${totalQ}`;
+
+      if (passed) {
+        dom.resultBadge.className = "inline-flex items-center justify-center w-16 h-16 rounded-full bg-agri-100 text-agri-700 text-2xl font-extrabold mx-auto";
+        dom.resultBadge.textContent = "✓";
+        dom.resultHeading.textContent = `Hebat! Hari ${dayNum} Selesai`;
+        dom.resultSubtext.textContent =
+          "Kamu telah memenuhi batas kelulusan kuis harian dan progres belajarmu sudah tersimpan.";
+        dom.finalStatusNote.textContent = `Status: Hari ${dayNum} Tercatat Selesai (Syarat lulus ≥ ${PASSING_SCORE}/${totalQ})`;
+      } else {
+        dom.resultBadge.className = "inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-100 text-amber-700 text-2xl font-extrabold mx-auto";
+        dom.resultBadge.textContent = "!";
+        dom.resultHeading.textContent = `Terus Semangat! Latihan Hari ${dayNum}`;
+        dom.resultSubtext.textContent =
+          `Skor minimal untuk menandai Hari ${dayNum} selesai adalah ${PASSING_SCORE} dari ${totalQ}. Ulangi materi atau coba kuis lagi!`;
+        dom.finalStatusNote.textContent = `Status: Belum Memenuhi Syarat Lulus (Butuh ≥ ${PASSING_SCORE}/${totalQ})`;
+      }
+    }
+
+    // Bind Event Listeners
+    dom.dismissBannerBtn.addEventListener("click", hideBanner);
+    dom.brandHomeBtn.addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      renderDaysGrid();
+      switchView("home");
+    });
+
+    dom.resetProgressBtn.addEventListener("click", resetProgress);
+
+    dom.backToHomeFromStudy.addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      renderDaysGrid();
+      switchView("home");
+    });
+
+    dom.prevVocabBtn.addEventListener("click", () => {
+      if (state.currentVocabIndex > 0) {
+        state.currentVocabIndex -= 1;
+        renderStudyView();
+      }
+    });
+
+    dom.nextVocabBtn.addEventListener("click", () => {
+      const dayObj = CURRICULUM_DAYS[state.currentDay - 1];
+      if (state.currentVocabIndex < dayObj.vocab.length - 1) {
+        state.currentVocabIndex += 1;
+        renderStudyView();
+      }
+    });
+
+    dom.speakWordBtn.addEventListener("click", () => {
+      const item = CURRICULUM_DAYS[state.currentDay - 1].vocab[state.currentVocabIndex];
+      speakEnglish(item.en, dom.speakWordBtn);
+    });
+
+    dom.speakExampleBtn.addEventListener("click", () => {
+      const item = CURRICULUM_DAYS[state.currentDay - 1].vocab[state.currentVocabIndex];
+      speakEnglish(item.exampleEn, dom.speakExampleBtn);
+    });
+
+    dom.startDayQuizBtn.addEventListener("click", startQuizForCurrentDay);
+    dom.backToStudyFromQuiz.addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      renderStudyView();
+      switchView("study");
+    });
+
+    dom.nextQuestionBtn.addEventListener("click", handleNextQuestion);
+    dom.retryQuizBtn.addEventListener("click", startQuizForCurrentDay);
+    dom.finishToHomeBtn.addEventListener("click", () => {
+      renderDaysGrid();
+      switchView("home");
+    });
+
+    // Initialize Application
+    loadProgress();
+    updateProgressUI();
+    renderDaysGrid();
+  </script>
+</body>
+</html>
